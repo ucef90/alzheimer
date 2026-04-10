@@ -1,0 +1,13 @@
+{
+  "name": "random_forest",
+  "timestamp": "20260409_170554",
+  "model_path": "C:\\Users\\user\\Documents\\CoursWevops\\Projet Fil rouge\\alzheimer\\models\\random_forest_20260409_170554.pkl",
+  "metrics": {
+    "accuracy": 0.7714196372732958,
+    "precision": 0.8247142079477409,
+    "recall": 0.7874220374220374,
+    "f1_score": 0.8056367987237437,
+    "roc_auc": 0.8544786257698346,
+    "classification_report": "              precision    recall  f1-score   support\n\n           0       0.70      0.75      0.72      1274\n           1       0.82      0.79      0.81      1924\n\n    accuracy                           0.77      3198\n   macro avg       0.76      0.77      0.76      3198\nweighted avg       0.77      0.77      0.77      3198\n"
+  }
+}

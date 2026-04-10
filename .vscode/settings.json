@@ -1,0 +1,16 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "/^python - <<'PY'\nimport re\nfrom pathlib import Path\nroot = Path\\(r'c:\\\\Users\\\\user\\\\Documents\\\\CoursWevops\\\\Projet Fil rouge\\\\alzheimer'\\)\nemoji_pattern = re\\.compile\\(r'\\[\\\\U0001F300-\\\\U0001F6FF\\\\U0001F900-\\\\U0001F9FF\\\\U0001F1E0-\\\\U0001F1FF\\\\u2600-\\\\u26FF\\\\u2700-\\\\u27BF\\]'\\)\nfor path in root\\.rglob\\('\\*'\\):\n    if path\\.is_file\\(\\) and path\\.suffix\\.lower\\(\\) in \\{'\\.py', '\\.ipynb', '\\.md', '\\.txt', '\\.csv'\\}:\n        try:\n            text = path\\.read_text\\(encoding='utf-8'\\)\n        except Exception:\n            continue\n        matches = emoji_pattern\\.findall\\(text\\)\n        if matches:\n            unique = sorted\\(set\\(matches\\), key=lambda c: \\(ord\\(c\\), c\\)\\)\n            print\\(path\\)\n            print\\(', '\\.join\\(f'U\\+\\{ord\\(c\\):04X\\} \\{c\\.encode\\(\"unicode_escape\"\\)\\.decode\\(\"ascii\"\\)\\}' for c in unique\\)\\)\nPY$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^python -c \"import re; from pathlib import Path; root=Path\\(r'c:\\\\Users\\\\user\\\\Documents\\\\CoursWevops\\\\Projet Fil rouge\\\\alzheimer'\\); emoji_pattern=re\\.compile\\(r'\\[\\\\U0001F300-\\\\U0001F6FF\\\\U0001F900-\\\\U0001F9FF\\\\U0001F1E0-\\\\U0001F1FF\\\\u2600-\\\\u26FF\\\\u2700-\\\\u27BF\\]'\\);\nfor path in root\\.rglob\\('\\*'\\):\n    if path\\.is_file\\(\\) and path\\.suffix\\.lower\\(\\) in \\{'\\.py', '\\.ipynb', '\\.md', '\\.txt', '\\.csv'\\}:\n        try:\n            text = path\\.read_text\\(encoding='utf-8'\\)\n        except Exception:\n            continue\n        matches = emoji_pattern\\.findall\\(text\\)\n        if matches:\n            unique = sorted\\(set\\(matches\\), key=lambda c: \\(ord\\(c\\), c\\)\\)\n            print\\(path\\)\n            print\\(', '\\.join\\(f'U\\+\\{ord\\(c\\):04X\\} \\{c\\.encode\\(\"unicode_escape\"\\)\\.decode\\(\"ascii\"\\)\\}' for c in unique\\)\\)\"$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^python \\.\\\\modeling_pipeline\\.py --tune$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
+}
