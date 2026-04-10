@@ -1,124 +1,76 @@
-# Projet Alzheimer - Description du projet
+# Projet Alzheimer
 
 ## Vue d'ensemble
 
-Ce projet contient un pipeline complet de preprocessing, d'analyse exploratoire et de modélisation pour des données Alzheimer. Il inclut des notebooks, des fichiers de documentation et un module Python pour entraîner et sérialiser un modèle ML.
+Ce depot contient un pipeline ML pour un cas Alzheimer avec preprocessing, modelisation, serialisation des artefacts et interface web de pilotage.
 
-## Contenu principal
+Le projet n'est plus limite aux notebooks. Il peut maintenant etre utilise comme une petite application operationnelle pour :
 
-### 1. Fichiers de données
+- suivre les performances du dernier modele sauvegarde,
+- consulter un tableau de bord des donnees et metriques,
+- lancer une prediction unitaire via formulaire,
+- lancer des predictions batch via import CSV,
+- parcourir le registre des modeles disponibles.
 
-- `AED_rows.csv` : données brutes initiales.
-- `data_processed/X_train.csv`, `data_processed/X_test.csv` : jeux de features après preprocessing.
-- `data_processed/y_train.csv`, `data_processed/y_test.csv` : cibles associées.
-- `data_processed/transformers.pkl` : artefact de transformation enregistré par le pipeline.
-- `data_processed/preprocessing_report.png` : rapport visuel du preprocessing.
+## Structure principale
 
-### 2. Notebooks
+- `modeling_pipeline.py` : script principal d'entrainement et d'evaluation.
+- `scripts/modeling_pipeline.py` : variante du pipeline cote scripts.
+- `app.py` : serveur web local de l'interface applicative.
+- `alzheimer_app/config.py` : configuration de chemins.
+- `alzheimer_app/services.py` : chargement des artefacts, datasets et predictions.
+- `web/` : frontend HTML, CSS et JavaScript de l'interface.
+- `data_processed/` : jeux de donnees preprocesses.
+- `models/` : modeles serialises et metadonnees JSON.
+- `notebooks/` : EDA, preprocessing et experimentation.
 
-#### `notebooks/EDA_alzheimer.ipynb`
+## Lancement rapide
 
-Ce notebook contient l'analyse exploratoire des données avant preprocessing. Il comprend :
+1. Activer l'environnement virtuel :
 
-- description du dataset ADNI,
-- statistiques globales sur les variables,
-- analyse de la distribution des classes,
-- visualisations des relations entre features,
-- recommandations pour le preprocessing et la modélisation.
+```powershell
+& ".\.venv\Scripts\Activate.ps1"
+```
 
-#### `notebooks/Preprocessing_alzheimer.ipynb`
+2. Installer les dependances :
 
-Ce notebook exécute le pipeline de preprocessing complet. Il inclut :
+```powershell
+python -m pip install -r requirements.txt
+```
 
-- chargement des données brutes,
-- remplacement des codes ADNI spéciaux (-4, -1) par `NaN`,
-- filtrage des enregistrements invalides,
-- sélection des variables principales,
-- imputation des valeurs manquantes,
-- encodage des variables catégorielles,
-- feature engineering (BMI, BP_Ratio, Pulse_Pressure),
-- détection d'outliers,
-- normalisation des features,
-- séparation train/test stratifiée,
-- export des fichiers preprocessés.
+3. Entrainer ou re-entrainer un modele :
 
-#### `notebooks/Modeling_alzheimer.ipynb`
+```powershell
+python modeling_pipeline.py
+```
 
-Ce notebook réalise l'étape de modélisation qui suit l'EDA et le preprocessing. Il inclut :
+4. Lancer l'interface :
 
-- chargement des données preprocessées dans `data_processed/`,
-- construction d'un pipeline Scikit-learn pour preprocessing et modélisation,
-- comparaison de plusieurs modèles (LogisticRegression, RandomForest, HistGradientBoosting),
-- sélection du meilleur modèle,
-- évaluation sur le jeu de test,
-- sauvegarde du modèle et des métriques,
-- cellule d'inférence finale pour prédire de nouveaux exemples.
+```powershell
+python app.py
+```
 
-### 3. Script de modélisation
+Ou via le script :
 
-#### `scripts/modeling_pipeline.py`
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start_app.ps1
+```
 
-Ce script Python implémente le pipeline ML complet, identique au notebook de modélisation :
+## Interface web
 
-- lecture des jeux `X_train`, `X_test`, `y_train`, `y_test`,
-- construction d'un préprocesseur avec imputation et scaling pour les variables numériques,
-- encodage `OneHotEncoder` pour les colonnes catégorielles,
-- création de pipelines ML pour trois modèles :
-  - `LogisticRegression`,
-  - `RandomForestClassifier`,
-  - `HistGradientBoostingClassifier`,
-- comparaison des modèles avec validation croisée (score F1),
-- sélection du meilleur modèle,
-- option de tuning avec `GridSearchCV`,
-- entraînement final,
-- évaluation du modèle sur le jeu de test (accuracy, precision, recall, F1, ROC AUC),
-- sauvegarde du pipeline complet dans `models/` avec metadata JSON.
+L'interface propose 4 zones principales :
 
-### 4. Documentation et guides
+- `Pilotage` : resume des KPI, rapport de classification et distribution des classes.
+- `Prediction unitaire` : formulaire complet base sur le schema de `X_train.csv`.
+- `Prediction batch` : upload CSV puis export des predictions.
+- `Registry` : historique des modeles detectes dans `models/`.
 
-- `GUIDE_UTILISATION.md` : guide utilisateur du pipeline et des étapes à suivre.
-- `GUIDE_TECHNIQUE_INSTALLATION.md` : guide technique avec installation, architecture et scripts.
-- `FICHE_PROJET_ALZHEIMER.md` : fiche projet détaillée, objectifs, architecture et roadmap.
-- `COMPARISON_AVANT_APRES.md` : comparaison des résultats avant/après preprocessing.
-- `PREPROCESSING_AMELIORATIONS.md` : résumé des améliorations apportées au preprocessing.
-- `RESUME_AMELIORATIONS.md` / `RESUME_EXECUTIF.md` : synthèses et résumé exécutif du projet.
-- `INDEX_ET_NAVIGATION.md` : plan de navigation du projet et inventaire des documents.
-- `SUMMARY.py` : script résumé présentant l'état du projet et les métriques clés.
+## Dependances
 
-### 5. Autres dossiers
-
-- `.venv/` : environnement virtuel Python (ne pas versionner normalement).
-- `.vscode/` : configuration VS Code.
-- `models/` : emplacement des modèles sauvegardés par `modeling_pipeline.py`.
-
-## Comment utiliser
-
-1. Activer l'environnement Python :
-   ```powershell
-   & ".\.venv\Scripts\Activate.ps1"
-   ```
-2. Exécuter le notebook de preprocessing :
-   - `notebooks/Preprocessing_alzheimer.ipynb`
-3. Lancer le module de modélisation :
-   ```powershell
-   python modeling_pipeline.py
-   ```
-4. Pour tester l'hyperparamétrage :
-   ```powershell
-   python modeling_pipeline.py --tune
-   ```
-
-## Résumé des fichiers clés
-
-- `scripts/modeling_pipeline.py` : modélisation, évaluation, et sauvegarde du modèle.
-- `notebooks/EDA_alzheimer.ipynb` : analyse exploratoire.
-- `notebooks/Preprocessing_alzheimer.ipynb` : pipeline de preprocessing.
-- `notebooks/Modeling_alzheimer.ipynb` : modélisation, comparaison de modèles, évaluation et inference.
-- `data_processed/` : données prêtes pour modélisation.
-- `models/` : modèles sérialisés et metadata.
+Les dependances applicatives sont declarees dans `requirements.txt`.
 
 ## Notes
 
-- Le projet est structuré pour séparer le preprocessing et la modélisation.
-- Les notebooks sont dédiés à l'analyse et à la préparation des données.
-- Le module Python permet d'entraîner rapidement, comparer et enregistrer le meilleur modèle.
+- Le dernier modele disponible est detecte automatiquement depuis les fichiers `*_metadata.json`.
+- L'application attend un schema d'entree identique a celui de `data_processed/X_train.csv`.
+- Les notebooks restent utiles pour l'analyse, mais ne sont plus necessaires pour l'usage standard de l'application.

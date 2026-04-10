@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alzheimer ML Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__kicker">Industrialized ML Interface</div>
+        <div class="hero__content">
+          <div>
+            <h1>Alzheimer ML Studio</h1>
+            <p>
+              Interface locale pour superviser le modele, explorer les jeux de
+              donnees et lancer des predictions unitaires ou batch.
+            </p>
+          </div>
+          <div class="hero__badge" id="active-model">Chargement...</div>
+        </div>
+      </header>
+
+      <section class="metrics" id="metrics"></section>
+
+      <nav class="tab-bar">
+        <button class="tab is-active" data-tab="dashboard">Pilotage</button>
+        <button class="tab" data-tab="single">Prediction unitaire</button>
+        <button class="tab" data-tab="batch">Prediction batch</button>
+        <button class="tab" data-tab="registry">Registry</button>
+      </nav>
+
+      <main>
+        <section class="panel tab-panel is-active" id="dashboard-panel">
+          <div class="panel-grid">
+            <article class="panel-card">
+              <h2>Vue dataset</h2>
+              <div id="dataset-overview"></div>
+            </article>
+            <article class="panel-card">
+              <h2>Distribution jeu de test</h2>
+              <div id="distribution"></div>
+            </article>
+          </div>
+          <article class="panel-card">
+            <h2>Classification report</h2>
+            <pre id="classification-report"></pre>
+          </article>
+        </section>
+
+        <section class="panel tab-panel" id="single-panel">
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Prediction unitaire</h2>
+                <p>Renseigne les variables d'entree pour obtenir la prediction.</p>
+              </div>
+              <button id="fill-template" class="secondary-btn">Prefill exemple</button>
+            </div>
+            <form id="single-form" class="form-grid"></form>
+            <div class="actions">
+              <button id="single-submit" class="primary-btn">Predire</button>
+            </div>
+            <div id="single-result" class="result-box hidden"></div>
+          </article>
+        </section>
+
+        <section class="panel tab-panel" id="batch-panel">
+          <article class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h2>Prediction batch</h2>
+                <p>Charge un CSV avec le meme schema que X_train.csv.</p>
+              </div>
+              <a href="/api/template" class="secondary-btn" download="prediction_template.csv">Template CSV</a>
+            </div>
+            <label class="upload-box">
+              <span>Choisir un fichier CSV</span>
+              <input id="batch-file" type="file" accept=".csv" />
+            </label>
+            <div class="actions">
+              <button id="batch-submit" class="primary-btn">Executer le batch</button>
+              <button id="download-results" class="secondary-btn hidden">Telecharger les resultats</button>
+            </div>
+            <div id="batch-meta" class="status-line"></div>
+            <div id="batch-result" class="table-wrap hidden"></div>
+          </article>
+        </section>
+
+        <section class="panel tab-panel" id="registry-panel">
+          <article class="panel-card">
+            <h2>Registre des modeles</h2>
+            <div id="registry-table" class="table-wrap"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
